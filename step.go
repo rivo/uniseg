@@ -157,6 +157,8 @@ func Step(b []byte, state int) (cluster, rest []byte, boundaries int, newState i
 			case vs16:
 				width = 2
 			}
+		} else if isHalfwidthKanaVoicedMark(r) {
+			width++
 		} else if firstProp != prRegionalIndicator && firstProp != prL {
 			width += runeWidth(r, prop)
 		}
@@ -232,6 +234,8 @@ func StepString(str string, state int) (cluster, rest string, boundaries int, ne
 			case vs16:
 				width = 2
 			}
+		} else if isHalfwidthKanaVoicedMark(r) {
+			width++
 		} else if firstProp != prRegionalIndicator && firstProp != prL {
 			width += runeWidth(r, prop)
 		}
