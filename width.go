@@ -48,6 +48,14 @@ func runeWidth(r rune, graphemeProperty int) int {
 	return 1
 }
 
+// isHalfwidthKanaVoicedMark reports whether r is one of the halfwidth katakana
+// (semi-)voiced sound marks U+FF9E/U+FF9F. Although Unicode classifies them as
+// grapheme extenders, each occupies a cell of its own next to a halfwidth
+// katakana, so the width accumulator must count it (see issue #67).
+func isHalfwidthKanaVoicedMark(r rune) bool {
+	return r == '\uFF9E' || r == '\uFF9F'
+}
+
 // StringWidth returns the monospace width for the given string, that is, the
 // number of same-size cells to be occupied by the string.
 func StringWidth(s string) (width int) {

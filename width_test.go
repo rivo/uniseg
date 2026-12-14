@@ -25,17 +25,21 @@ var widthTestCases = []struct {
 	{"\u0300", 0}, // Extend
 	{"\u200d", 0}, // ZERO WIDTH JOINER
 	{"a", 1},
-	{"\u1b05", 1},     // N
-	{"\u2985", 1},     // Na
-	{"\U0001F100", 1}, // A
-	{"\uff61", 1},     // H
-	{"\ufe6a", 2},     // W
-	{"\uff01", 2},     // F
-	{"\u2e3a", 3},     // TWO-EM DASH
-	{"\u2e3b", 4},     // THREE-EM DASH
-	{"\u00a9", 1},     // Extended Pictographic (Emoji Presentation = No)
-	{"\U0001F60A", 2}, // Extended Pictographic (Emoji Presentation = Yes)
-	{"\U0001F1E6", 2}, // Regional Indicator
+	{"\u1b05", 1},                   // N
+	{"\u2985", 1},                   // Na
+	{"\U0001F100", 1},               // A
+	{"\uff61", 1},                   // H
+	{"\ufe6a", 2},                   // W
+	{"\uff01", 2},                   // F
+	{"\uff9e", 0},                   // HALFWIDTH VOICED SOUND MARK alone (Extend)
+	{"\uff8a\uff9e", 2},             // ﾊﾞ halfwidth katakana + voiced mark
+	{"\uff7b\uff9f", 2},             // ｸﾟ halfwidth katakana + semi-voiced mark
+	{"\uff8a\uff9e\uff7b\uff9f", 4}, // ﾊﾞｸﾟ issue #67
+	{"\u2e3a", 3},                   // TWO-EM DASH
+	{"\u2e3b", 4},                   // THREE-EM DASH
+	{"\u00a9", 1},                   // Extended Pictographic (Emoji Presentation = No)
+	{"\U0001F60A", 2},               // Extended Pictographic (Emoji Presentation = Yes)
+	{"\U0001F1E6", 2},               // Regional Indicator
 	{"\u061c\u061c", 0},
 	{"\u061c\u000a", 0},
 	{"\u061c\u000d", 0},
